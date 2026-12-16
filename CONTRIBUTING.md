@@ -49,7 +49,12 @@ $ poetry run pytest
 
 ## Building Documentation
 
-- TODO: include documentation steps here.
+To build the documentation install the optional docs packages and run sphinx. For example:
+
+```sh
+$ poetry install --with docs
+$ poetry run sphinx-build -b html docs docs\_build
+```
 
 ## Branching Policy
 

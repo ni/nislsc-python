@@ -34,7 +34,18 @@ expected method of code collaboration on this project.
 
 ## Testing
 
-- TODO: include testing steps here.
+In order to be able to run the **nislsc** regression tests, your setup should meet the following minimum
+requirements:
+
+- Machine has a supported version of CPython or PyPy installed.
+- Machine has [poetry](https://python-poetry.org/) installed.
+
+To run the **nislsc** regression tests in a specific version of Python, run the following command in the
+root of the distribution:
+
+```sh
+$ poetry run pytest
+```
 
 ## Building Documentation
 

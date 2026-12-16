@@ -12,7 +12,25 @@ See [GitHub's official documentation](https://help.github.com/articles/using-pul
 
 ## Getting Started
 
-- TODO: include build steps here.
+To contribute to this project, it is recommended that you follow these steps:
+
+1. Ensure you have [poetry](https://python-poetry.org/) [installed](https://python-poetry.org/docs/#installation)
+1. Clone the repository using `git clone https://github.com/ni/nislsc-python.git`
+1. Install **nislsc** dependencies using `poetry install`
+1. Run the regression tests on your system (see Testing section). At this point, if any tests fail, do not
+begin development. Try to investigate these failures. If you're unable to do so, report an issue
+through our [GitHub issues page](http://github.com/ni/nislsc-python/issues).
+1. Write new tests that demonstrate your bug or feature. Ensure that these new tests fail.
+1. Make your change.
+1. Once the necessary changes are done, update the auto-generated code using `poetry run python src/codegen/generator.py --dest generated/nislsc`. This will ensure that the latest files are present in the ``generated`` folder.
+1. Run all the regression tests again (including the tests you just added), and confirm that they all
+pass.
+1. Run `poetry run ni-python-styleguide lint` to check that the updated code follows NI's Python coding
+conventions. If this reports errors, first run `poetry run ni-python-styleguide fix` in order to sort
+imports and format the code with Black, then manually fix any remaining errors.
+1. Run `poetry run mypy` to statically type-check the updated code.
+1. Send a GitHub Pull Request to the main repository's master branch. GitHub Pull Requests are the
+expected method of code collaboration on this project.
 
 ## Testing
 

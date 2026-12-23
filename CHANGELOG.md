@@ -3,6 +3,10 @@
 * [0.2.0](#020)
 * [0.1.0](#010)
 
+## Unreleased
+- Added
+  - Python 3.15 and free-threaded Python 3.14 (3.14t) and 3.15 (3.15t) support.
+
 ## 0.3.0
 * ### What's Changed
     * Upgrade to Poetry 2.x and migrate `pyproject.toml` format.

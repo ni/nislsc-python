@@ -67,7 +67,7 @@ pytest-mock = ">=3.14"
 pytest-cov = ">=6"
 
 [tool.ni-python-styleguide]
-extend_exclude = "generated,src/codegen/metadata,src/codegen/templates,src/handwritten"
+extend_exclude = "generated,src/codegen/metadata,src/codegen/templates"
 
 [tool.mypy]
 files = "generated/"

@@ -25,7 +25,7 @@ class SLSCError(Error):
     """Handle NI-SLSC method errors."""
 
     def __init__(self, message: str, error_code: int) -> None:
-        """Initialize an SLSC error with a message and error code."""
+        """Initialize an SLSCError with a message and error code."""
         self._error_code = int(error_code)
 
         try:
@@ -43,12 +43,12 @@ class SLSCError(Error):
 
     @property
     def error_code(self) -> int:
-        """Return the SLSC error code."""
+        """Return the SLSCError code."""
         return self._error_code
 
     @property
     def error_type(self) -> SLSCErrors:
-        """Return the SLSC error type."""
+        """Return the SLSCError type."""
         return self._error_type
 
 
@@ -56,7 +56,7 @@ class SLSCWarning(Warning):
     """Warn about NI-SLSC method issues."""
 
     def __init__(self, message: str, error_code: int) -> None:
-        """Initialize an SLSC warning with a message and warning code."""
+        """Initialize an SLSCWarning with a message and warning code."""
         super().__init__(f"\nWarning {error_code} occurred.\n\n{message}")
 
         self._error_code = int(error_code)
@@ -68,10 +68,10 @@ class SLSCWarning(Warning):
 
     @property
     def error_code(self) -> int:
-        """Return the SLSC warning code."""
+        """Return the SLSCWarning code."""
         return self._error_code
 
     @property
     def error_type(self) -> SLSCWarnings:
-        """Return the SLSC warning type."""
+        """Return the SLSCWarning type."""
         return self._error_type

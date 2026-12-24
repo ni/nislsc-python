@@ -9,10 +9,14 @@ Aliases
 
 The top-level ``nislsc`` package provides aliases for commonly used classes:
 
-- :class:`nislsc.Command <nislsc.command.Command>`: Open and execute SLSC device and physical channel commands.
-- :class:`nislsc.Library <nislsc.library.Library>`: Initialize and manage the SLSC library interface.
-- :class:`nislsc.Property <nislsc.property.Property>`: Access SLSC property references and configuration settings.
-- :class:`nislsc.Session <nislsc.session.Session>`: Establish sessions with SLSC devices, channels, and NVMEM areas.
+- :class:`nislsc.Command <nislsc.command.Command>`: Open and execute SLSC device
+  and physical channel commands.
+- :class:`nislsc.Library <nislsc.library.Library>`: Initialize and manage the
+  SLSC library interface.
+- :class:`nislsc.Property <nislsc.property.Property>`: Access SLSC property
+  references and configuration settings.
+- :class:`nislsc.Session <nislsc.session.Session>`: Establish sessions with SLSC
+  devices, channels, and NVMEM areas.
 """
 
 from nislsc.command import Command

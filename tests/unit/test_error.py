@@ -89,7 +89,7 @@ def test___slscwarning___known_warning_code___error_code_stored() -> None:
 
 
 def test___slscwarning___error_code_as_string___coerced_to_int() -> None:
-    w = SLSCWarning("Scaling timestamp outdated.", "250800")
+    w = SLSCWarning("Scaling timestamp outdated.", "250800")  # type: ignore[arg-type]
 
     assert w.error_code == 250800
     assert isinstance(w.error_code, int)
@@ -134,14 +134,18 @@ def test___slscwarning___emitted___error_code_accessible_on_caught_warning() -> 
     with pytest.warns(SLSCWarning) as warning_info:
         warnings.warn(SLSCWarning("Scaling timestamp outdated.", 250800))
 
-    assert warning_info[0].message.error_code == 250800
+    warning = warning_info[0].message
+    assert isinstance(warning, SLSCWarning)
+    assert warning.error_code == 250800
 
 
 def test___slscwarning___emitted___error_type_accessible_on_caught_warning() -> None:
     with pytest.warns(SLSCWarning) as warning_info:
         warnings.warn(SLSCWarning("Scaling timestamp outdated.", 250800))
 
-    assert warning_info[0].message.error_type == SLSCWarnings.SCALING_TIMESTAMP_OUTDATED
+    warning = warning_info[0].message
+    assert isinstance(warning, SLSCWarning)
+    assert warning.error_type == SLSCWarnings.SCALING_TIMESTAMP_OUTDATED
 
 
 def test___slscresourcewarning___is_subclass_of_resource_warning() -> None:

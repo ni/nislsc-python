@@ -70,7 +70,7 @@ pytest-cov = ">=6"
 extend_exclude = "generated,src/codegen/metadata,src/codegen/templates,src/handwritten"
 
 [tool.mypy]
-files = "generated/"
+files = "generated/,examples/,tests/"
 strict = true
 
 [build-system]

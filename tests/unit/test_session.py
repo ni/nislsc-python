@@ -151,11 +151,15 @@ def test___session_opened___interpreter_status_code___connect_to_devices___error
         with pytest.warns(SLSCWarning) as warning_info:
             session.connect_to_devices("Dev1", 10.0)
 
-        assert warning_info[0].message.error_code == status_code
+        warning = warning_info[0].message
+        assert isinstance(warning, SLSCWarning)
+        assert warning.error_code == status_code
     else:
         with warnings.catch_warnings():
             warnings.simplefilter("error")
-            assert session.connect_to_devices("Dev1", 10.0) is None
+            assert (
+                session.connect_to_devices("Dev1", 10.0) is None  # type: ignore[func-returns-value]
+            )
 
 
 def test___library_provided___initialize_session_with_nvmem_areas___session_handle_is_set(

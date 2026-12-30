@@ -51,10 +51,12 @@ configuration values used throughout the SLSC API.
 from enum import Enum
 from typing import TYPE_CHECKING
 
-try:
-    from enum import StrEnum  # Python 3.11+
-except ImportError:
-    if not TYPE_CHECKING:
+if TYPE_CHECKING:
+    from enum import StrEnum
+else:
+    try:
+        from enum import StrEnum  # Python 3.11+
+    except ImportError:
 
         class StrEnum(str, Enum):
             """StrEnum fallback for Python versions < 3.11."""

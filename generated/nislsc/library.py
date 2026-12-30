@@ -11,7 +11,7 @@ from types import TracebackType
 from typing_extensions import Self
 
 from nislsc.constants import Language
-from nislsc.utils import _select_interpreter, get_library_version
+from nislsc.utils import _select_interpreter, get_library_version  # pyright: ignore[reportPrivateUsage]
 
 
 class Library:
@@ -29,8 +29,8 @@ class Library:
             language: The language to use for error messages and outputs.
         """
         self._interpreter = _select_interpreter()
-        self._interpreter._library_handle = self.initialize_library(get_library_version())
-        self._interpreter._language = language
+        self._interpreter._library_handle = self.initialize_library(get_library_version())  # pyright: ignore[reportPrivateUsage]
+        self._interpreter._language = language  # pyright: ignore[reportPrivateUsage]
 
     def __enter__(self) -> Self:
         """Enter the runtime context related to this object.
@@ -60,7 +60,7 @@ class Library:
         Returns:
             An enum representing the current language.
         """
-        return self._interpreter._language
+        return self._interpreter._language  # pyright: ignore[reportPrivateUsage]
 
     @language.setter
     def language(self, language: Language) -> None:
@@ -69,13 +69,13 @@ class Library:
         Args:
             language: The language to set.
         """
-        self._interpreter._language = language
+        self._interpreter._language = language  # pyright: ignore[reportPrivateUsage]
 
     def close(self) -> None:
         """Close the Library instance."""
-        if self._interpreter._library_handle != 0:
-            self._interpreter.finalize_library(self._interpreter._library_handle)
-            self._interpreter._library_handle = 0
+        if self._interpreter._library_handle != 0:  # pyright: ignore[reportPrivateUsage]
+            self._interpreter.finalize_library(self._interpreter._library_handle)  # pyright: ignore[reportPrivateUsage]
+            self._interpreter._library_handle = 0  # pyright: ignore[reportPrivateUsage]
 
     def initialize_library(self, version: int) -> int:
         """Return a library handle to identify the SLSC library.
@@ -106,7 +106,7 @@ class Library:
         Returns:
             Error description text.
         """
-        language = self._interpreter._language if language == Language.UNDEFINED else language
-        error_description = self._interpreter.get_error_description(self._interpreter._library_handle, status_code, language)
+        language = self._interpreter._language if language == Language.UNDEFINED else language  # pyright: ignore[reportPrivateUsage]
+        error_description = self._interpreter.get_error_description(self._interpreter._library_handle, status_code, language)  # pyright: ignore[reportPrivateUsage]
         return error_description
 

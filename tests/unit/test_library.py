@@ -14,7 +14,7 @@ def test___init___initialize_library_called_with_version(
 
     with Library() as lib:
         interpreter.initialize_library.assert_called_once_with(1)
-        assert lib._interpreter._library_handle == 42
+        assert lib._interpreter._library_handle == 42  # pyright: ignore[reportPrivateUsage]
 
 
 def test___init___language_is_current_thread_locale(
@@ -33,7 +33,7 @@ def test___language_provided___init___language_set_on_interpreter(
 
     with Library(Language.ENGLISH) as lib:
         assert lib.language == Language.ENGLISH
-        assert lib._interpreter._language == Language.ENGLISH
+        assert lib._interpreter._language == Language.ENGLISH  # pyright: ignore[reportPrivateUsage]
 
 
 def test___library_opened___close___finalize_library_called_with_handle(
@@ -45,7 +45,7 @@ def test___library_opened___close___finalize_library_called_with_handle(
     lib.close()
 
     interpreter.finalize_library.assert_called_once_with(42)
-    assert lib._interpreter._library_handle == 0
+    assert lib._interpreter._library_handle == 0  # pyright: ignore[reportPrivateUsage]
 
 
 def test___library_opened___close_twice___close___finalize_library_called_once(
@@ -80,7 +80,8 @@ def test___library_opened___set_language___updates_interpreter_language(
         lib.language = Language.JAPANESE
 
         assert lib.language == Language.JAPANESE
-        assert lib._interpreter._language == Language.JAPANESE
+        language = lib._interpreter._language  # pyright: ignore[reportPrivateUsage]
+        assert language == Language.JAPANESE
 
 
 def test___library_opened___get_error_description___delegates_to_interpreter(

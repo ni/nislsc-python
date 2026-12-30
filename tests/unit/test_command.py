@@ -11,9 +11,9 @@ def test___session_with_device___open_device_command___command_handle_set(
     interpreter.open_device_command.return_value = 500
 
     with Command.open_device_command(session, "Dev1", "Reset") as cmd:
-        assert cmd._command_handle == 500
+        assert cmd._command_handle == 500  # pyright: ignore[reportPrivateUsage]
         interpreter.open_device_command.assert_called_once_with(
-            session._session_handle, "Dev1", "Reset"
+            session._session_handle, "Dev1", "Reset"  # pyright: ignore[reportPrivateUsage]
         )
 
 
@@ -23,8 +23,8 @@ def test___session_with_device___open_device_command___session_reference_stored(
     interpreter.open_device_command.return_value = 500
 
     with Command.open_device_command(session, "Dev1", "Reset") as cmd:
-        assert cmd._session is session
-        assert cmd._interpreter is session._interpreter
+        assert cmd._session is session  # pyright: ignore[reportPrivateUsage]
+        assert cmd._interpreter is session._interpreter  # pyright: ignore[reportPrivateUsage]
 
 
 def test___session_with_physical_channel___open_physical_channel_command___command_handle_set(
@@ -33,9 +33,9 @@ def test___session_with_physical_channel___open_physical_channel_command___comma
     interpreter.open_physical_channel_command.return_value = 501
 
     with Command.open_physical_channel_command(session, "Dev1/phys0", "SomeCmd") as cmd:
-        assert cmd._command_handle == 501
+        assert cmd._command_handle == 501  # pyright: ignore[reportPrivateUsage]
         interpreter.open_physical_channel_command.assert_called_once_with(
-            session._session_handle, "Dev1/phys0", "SomeCmd"
+            session._session_handle, "Dev1/phys0", "SomeCmd"  # pyright: ignore[reportPrivateUsage]
         )
 
 
@@ -45,9 +45,11 @@ def test___session_with_generic_command___open_generic_command___command_handle_
     interpreter.open_generic_command.return_value = 502
 
     with Command.open_generic_command(session, "$DefaultDevices", "SomeCmd") as cmd:
-        assert cmd._command_handle == 502
+        assert cmd._command_handle == 502  # pyright: ignore[reportPrivateUsage]
         interpreter.open_generic_command.assert_called_once_with(
-            session._session_handle, "$DefaultDevices", "SomeCmd"
+            session._session_handle,  # pyright: ignore[reportPrivateUsage]
+            "$DefaultDevices",
+            "SomeCmd",
         )
 
 
@@ -60,7 +62,7 @@ def test___open_device_command_open___close___close_command_called_with_handle(
     cmd.close()
 
     interpreter.close_command.assert_called_once_with(500)
-    assert cmd._command_handle == 0
+    assert cmd._command_handle == 0  # pyright: ignore[reportPrivateUsage]
 
 
 def test___open_device_command_open___close_twice___close_command_called_once(

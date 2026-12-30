@@ -395,20 +395,32 @@ def generate_function_call_in_class(function: dict, class_name: str) -> str:
             return_var = get_standardized_param_name(parameter)
             return_datatype = parameter["dataType"]
     if return_datatype == "Session":
-        return_list.append("interpreter = library._interpreter")
-        return_list.append("library_handle = library._interpreter._library_handle")
+        return_list.append(
+            "interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]"
+        )
+        return_list.append(
+            "library_handle = library._interpreter._library_handle  # pyright: ignore[reportPrivateUsage]"
+        )
         return_list.append(
             f"{return_var} = interpreter.{get_python_function_name(function)}({', '.join([param for param in (get_function_parameter_list(function, class_name, typing=False) or [])])})"
         )
     elif return_datatype == "CommandReference":
-        return_list.append("session_handle = session._session_handle")
-        return_list.append("interpreter = session._interpreter")
+        return_list.append(
+            "session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]"
+        )
+        return_list.append(
+            "interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]"
+        )
         return_list.append(
             f"{return_var} = interpreter.{get_python_function_name(function)}({', '.join([param for param in (get_function_parameter_list(function, class_name, typing=False) or [])])})"
         )
     elif return_datatype == "PropertyReference":
-        return_list.append("session_handle = session._session_handle")
-        return_list.append("interpreter = session._interpreter")
+        return_list.append(
+            "session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]"
+        )
+        return_list.append(
+            "interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]"
+        )
         return_list.append(
             f"{return_var} = interpreter.{get_python_function_name(function)}({', '.join([param for param in (get_function_parameter_list(function, class_name, typing=False) or [])])})"
         )
@@ -783,7 +795,9 @@ def generate_result_parser(function: dict) -> list[str]:
         if is_capi(parameter) and is_param_output(parameter):
             if "[]" in parameter["dataType"]:
                 if parameter["dataType"] == "string[]":
-                    conv_list.append(f"{get_standardized_param_name(parameter)}_array = []")
+                    conv_list.append(
+                        f"{get_standardized_param_name(parameter)}_array: list[str] = []"
+                    )
                     conv_list.append(
                         f"for i in range(num_{get_standardized_param_name(parameter)}.value):"
                     )

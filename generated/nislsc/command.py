@@ -31,7 +31,7 @@ class Command:
         """
         self._command_handle = command_handle
         self._session = session
-        self._interpreter = session._interpreter
+        self._interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
 
     def __enter__(self) -> Self:
         """Enter the runtime context.
@@ -76,8 +76,8 @@ class Command:
         Returns:
             New instance of CommandReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         command_handle = interpreter.open_device_command(session_handle, device_name, command_name)
         return cls(session, command_handle)
 
@@ -97,8 +97,8 @@ class Command:
         Returns:
             New instance of CommandReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         command_handle = interpreter.open_physical_channel_command(session_handle, physical_channel_names, command_name)
         return cls(session, command_handle)
 
@@ -118,8 +118,8 @@ class Command:
         Returns:
             New instance of CommandReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         command_handle = interpreter.open_generic_command(session_handle, resource, command_name)
         return cls(session, command_handle)
 

@@ -33,7 +33,7 @@ class Session:
         """
         self._session_handle = session_handle
         self._library = library
-        self._interpreter = library._interpreter
+        self._interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]
         self._owns_library = _owns_library
 
     def __enter__(self) -> Self:
@@ -104,8 +104,8 @@ class Session:
         if library is None:
             library = Library()
             owns_library = True
-        interpreter = library._interpreter
-        library_handle = library._interpreter._library_handle
+        interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]
+        library_handle = library._interpreter._library_handle  # pyright: ignore[reportPrivateUsage]
         session_handle = interpreter.initialize_session_with_devices(library_handle, device_names, connection_timeout, reservation_access, reservation_group, reservation_timeout)
         return cls(library, session_handle, owns_library)
 
@@ -149,8 +149,8 @@ class Session:
         if library is None:
             library = Library()
             owns_library = True
-        interpreter = library._interpreter
-        library_handle = library._interpreter._library_handle
+        interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]
+        library_handle = library._interpreter._library_handle  # pyright: ignore[reportPrivateUsage]
         session_handle = interpreter.initialize_session_with_nvmem_areas(library_handle, nvmem_area_names, connection_timeout, reservation_access, reservation_group, reservation_timeout)
         return cls(library, session_handle, owns_library)
 
@@ -197,8 +197,8 @@ class Session:
         if library is None:
             library = Library()
             owns_library = True
-        interpreter = library._interpreter
-        library_handle = library._interpreter._library_handle
+        interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]
+        library_handle = library._interpreter._library_handle  # pyright: ignore[reportPrivateUsage]
         session_handle = interpreter.initialize_session_with_physical_channels(library_handle, physical_channel_names, connection_timeout, reservation_access, reservation_group, reservation_timeout)
         return cls(library, session_handle, owns_library)
 
@@ -221,8 +221,8 @@ class Session:
         if library is None:
             library = Library()
             owns_library = True
-        interpreter = library._interpreter
-        library_handle = library._interpreter._library_handle
+        interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]
+        library_handle = library._interpreter._library_handle  # pyright: ignore[reportPrivateUsage]
         session_handle = interpreter.initialize_session_without_resources(library_handle)
         return cls(library, session_handle, owns_library)
 

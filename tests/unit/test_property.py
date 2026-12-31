@@ -13,9 +13,9 @@ def test___session_opened___open_device_property___property_handle_set(
     interpreter.open_device_property.return_value = 600
 
     with Property.open_device_property(session, "Dev1", "Dev.SerialNum") as prop:
-        assert prop._property_handle == 600
+        assert prop._property_handle == 600  # pyright: ignore[reportPrivateUsage]
         interpreter.open_device_property.assert_called_once_with(
-            session._session_handle, "Dev1", "Dev.SerialNum"
+            session._session_handle, "Dev1", "Dev.SerialNum"  # pyright: ignore[reportPrivateUsage]
         )
 
 
@@ -25,8 +25,8 @@ def test___session_opened___open_device_property___session_reference_stored(
     interpreter.open_device_property.return_value = 600
 
     with Property.open_device_property(session, "Dev1", "Dev.SerialNum") as prop:
-        assert prop._session is session
-        assert prop._interpreter is session._interpreter
+        assert prop._session is session  # pyright: ignore[reportPrivateUsage]
+        assert prop._interpreter is session._interpreter  # pyright: ignore[reportPrivateUsage]
 
 
 def test___session_opened___open_physical_channel_property___property_handle_set(
@@ -37,9 +37,10 @@ def test___session_opened___open_physical_channel_property___property_handle_set
     with Property.open_physical_channel_property(
         session, "Dev1/phys0", "PhysChan.SomeProp"
     ) as prop:
-        assert prop._property_handle == 601
+        assert prop._property_handle == 601  # pyright: ignore[reportPrivateUsage]
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
         interpreter.open_physical_channel_property.assert_called_once_with(
-            session._session_handle, "Dev1/phys0", "PhysChan.SomeProp"
+            session_handle, "Dev1/phys0", "PhysChan.SomeProp"
         )
 
 
@@ -49,9 +50,9 @@ def test___session_opened___open_driver_defined_property___property_handle_set(
     interpreter.open_driver_defined_property.return_value = 602
 
     with Property.open_driver_defined_property(session, "Drv.SomeProp") as prop:
-        assert prop._property_handle == 602
+        assert prop._property_handle == 602  # pyright: ignore[reportPrivateUsage]
         interpreter.open_driver_defined_property.assert_called_once_with(
-            session._session_handle, "Drv.SomeProp"
+            session._session_handle, "Drv.SomeProp"  # pyright: ignore[reportPrivateUsage]
         )
 
 
@@ -61,9 +62,10 @@ def test___session_opened___open_generic_property___property_handle_set(
     interpreter.open_generic_property.return_value = 603
 
     with Property.open_generic_property(session, "$DefaultDevices", "Dev.SomeProp") as prop:
-        assert prop._property_handle == 603
+        assert prop._property_handle == 603  # pyright: ignore[reportPrivateUsage]
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
         interpreter.open_generic_property.assert_called_once_with(
-            session._session_handle, "$DefaultDevices", "Dev.SomeProp"
+            session_handle, "$DefaultDevices", "Dev.SomeProp"
         )
 
 
@@ -76,7 +78,7 @@ def test___session_opened___close___close_property_called_with_handle(
     prop.close()
 
     interpreter.close_property.assert_called_once_with(600)
-    assert prop._property_handle == 0
+    assert prop._property_handle == 0  # pyright: ignore[reportPrivateUsage]
 
 
 def test___session_opened___close_twice___close___close_property_called_once(

@@ -639,7 +639,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        names_out_array = []
+        names_out_array: list[str] = []
         for i in range(num_names_out.value):
             names_out_array.append(ctypes.string_at(names_out_ptr[i]).decode('utf-8'))
         return names_out_array
@@ -976,7 +976,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array
@@ -1302,7 +1302,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array
@@ -1586,7 +1586,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array
@@ -1667,7 +1667,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array
@@ -1729,7 +1729,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array
@@ -1891,7 +1891,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array
@@ -2294,7 +2294,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
             user_defined_parameter_value_c = (ctypes.c_double * user_defined_parameter_value_actual_size.value)()
         self._check_for_error(status)
-        user_defined_parameter_names_array = []
+        user_defined_parameter_names_array: list[str] = []
         for i in range(num_user_defined_parameter_names.value):
             user_defined_parameter_names_array.append(ctypes.string_at(user_defined_parameter_names_ptr[i]).decode('utf-8'))
         user_defined_parameter_value_array = [user_defined_parameter_value_c[i] for i in range(user_defined_parameter_value_actual_size.value)]
@@ -2561,7 +2561,7 @@ class LibraryInterpreter(BaseInterpreter):
             buffer_size = required_buffer_size.value
             buffer = ctypes.create_string_buffer(required_buffer_size.value)
         self._check_for_error(status)
-        property_value_array = []
+        property_value_array: list[str] = []
         for i in range(num_property_value.value):
             property_value_array.append(ctypes.string_at(property_value_ptr[i]).decode('utf-8'))
         return property_value_array

@@ -41,7 +41,7 @@ def _get_session_generic_property(
         return method(resource, property)
 
 
-def get_command_and_property_tree(device_name: str) -> dict:
+def get_command_and_property_tree(device_name: str) -> dict[str, Any]:
     """Show the command and property tree of the NISLSC library.
 
     Args:
@@ -57,7 +57,7 @@ def get_command_and_property_tree(device_name: str) -> dict:
         reservation_access=reservation_access,
     ) as session:
 
-        data = {
+        data: dict[str, Any] = {
             "Name": device_name,
             "Commands": [],
             "Properties": [],

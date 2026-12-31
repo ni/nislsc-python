@@ -37,6 +37,8 @@ jobs:
         run: poetry run mypy
       - name: Run mypy (Windows)
         run: poetry run mypy --platform win32
+      - name: Run Pyright
+        run: poetry run pyright
       - name: Run Bandit security checks
         run: poetry run bandit -c pyproject.toml -r generated/nislsc
       - name: Generate ni-slsc files

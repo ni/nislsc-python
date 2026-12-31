@@ -38,7 +38,7 @@ class Session:
         """
         self._session_handle = session_handle
         self._library = library
-        self._interpreter = library._interpreter
+        self._interpreter = library._interpreter  # pyright: ignore[reportPrivateUsage]
         self._owns_library = _owns_library
 
     def __enter__(self) -> Self:

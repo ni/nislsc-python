@@ -28,7 +28,7 @@ def test___library_provided___initialize_session_with_devices___session_handle_i
         library=library,
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert session._session_handle == 100
+        assert session._session_handle == 100  # pyright: ignore[reportPrivateUsage]
         interpreter.initialize_session_with_devices.assert_called_once()
 
 
@@ -42,7 +42,7 @@ def test___library_provided___initialize_session_with_devices___owns_library_is_
         library=library,
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert not session._owns_library
+        assert not session._owns_library  # pyright: ignore[reportPrivateUsage]
 
 
 def test___no_library___initialize_session_with_devices___library_created_and_owned(
@@ -55,15 +55,15 @@ def test___no_library___initialize_session_with_devices___library_created_and_ow
         "Dev1",
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert session._owns_library
-        assert session._library is not None
+        assert session._owns_library  # pyright: ignore[reportPrivateUsage]
+        assert session._library is not None  # pyright: ignore[reportPrivateUsage]
 
 
 def test___library_provided___initialize_session_with_devices___interpreter_called_with_args(
     interpreter: Mock, library: Library
 ) -> None:
     expect_initialize_session_with_devices(interpreter)
-    library_handle = library._interpreter._library_handle
+    library_handle = library._interpreter._library_handle  # pyright: ignore[reportPrivateUsage]
 
     with Session.initialize_session_with_devices(
         "Dev1,Dev2",
@@ -151,11 +151,15 @@ def test___session_opened___interpreter_status_code___connect_to_devices___error
         with pytest.warns(SLSCWarning) as warning_info:
             session.connect_to_devices("Dev1", 10.0)
 
-        assert warning_info[0].message.error_code == status_code
+        warning = warning_info[0].message
+        assert isinstance(warning, SLSCWarning)
+        assert warning.error_code == status_code
     else:
         with warnings.catch_warnings():
             warnings.simplefilter("error")
-            assert session.connect_to_devices("Dev1", 10.0) is None
+            assert (
+                session.connect_to_devices("Dev1", 10.0) is None  # type: ignore[func-returns-value]
+            )
 
 
 def test___library_provided___initialize_session_with_nvmem_areas___session_handle_is_set(
@@ -168,7 +172,7 @@ def test___library_provided___initialize_session_with_nvmem_areas___session_hand
         library=library,
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert session._session_handle == 200
+        assert session._session_handle == 200  # pyright: ignore[reportPrivateUsage]
         interpreter.initialize_session_with_nvmem_areas.assert_called_once()
 
 
@@ -182,7 +186,7 @@ def test___no_library___initialize_session_with_nvmem_areas___library_created_an
         "Area1",
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert session._owns_library
+        assert session._owns_library  # pyright: ignore[reportPrivateUsage]
 
 
 def test___library_provided___initialize_session_with_physical_channels___session_handle_is_set(
@@ -195,7 +199,7 @@ def test___library_provided___initialize_session_with_physical_channels___sessio
         library=library,
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert session._session_handle == 300
+        assert session._session_handle == 300  # pyright: ignore[reportPrivateUsage]
         interpreter.initialize_session_with_physical_channels.assert_called_once()
 
 
@@ -209,7 +213,7 @@ def test___no_library___initialize_session_with_physical_channels___library_crea
         "Dev1/phys0",
         reservation_access=ReservationAccess.NONE,
     ) as session:
-        assert session._owns_library
+        assert session._owns_library  # pyright: ignore[reportPrivateUsage]
 
 
 def test___library_provided___initialize_session_without_resources___session_handle_is_set(
@@ -218,7 +222,7 @@ def test___library_provided___initialize_session_without_resources___session_han
     expect_initialize_session_without_resources(interpreter, 400)
 
     with Session.initialize_session_without_resources(library=library) as session:
-        assert session._session_handle == 400
+        assert session._session_handle == 400  # pyright: ignore[reportPrivateUsage]
         interpreter.initialize_session_without_resources.assert_called_once()
 
 
@@ -229,24 +233,24 @@ def test___no_library___initialize_session_without_resources___library_created_a
     expect_initialize_session_without_resources(interpreter)
 
     with Session.initialize_session_without_resources() as session:
-        assert session._owns_library
+        assert session._owns_library  # pyright: ignore[reportPrivateUsage]
 
 
 def test___session_opened___close___close_session_called_with_handle(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.close()
 
     interpreter.close_session.assert_called_once_with(session_handle)
-    assert session._session_handle == 0
+    assert session._session_handle == 0  # pyright: ignore[reportPrivateUsage]
 
 
 def test___session_opened___close_twice___close___close_session_called_once(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.close()
     session.close()
@@ -303,7 +307,7 @@ def test___close_does_not_own_library___close___finalize_library_not_called(
 def test___session_opened___abort_session___interpreter_called(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.abort_session()
 
@@ -313,7 +317,7 @@ def test___session_opened___abort_session___interpreter_called(
 def test___session_opened___log_in___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.log_in("Chassis1", "admin", "secret", False, 10.0)
 
@@ -325,7 +329,7 @@ def test___session_opened___log_in___interpreter_called_with_args(
 def test___session_opened___log_out___interpreter_called_with_chassis_name(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.log_out("Chassis1")
 
@@ -335,7 +339,7 @@ def test___session_opened___log_out___interpreter_called_with_chassis_name(
 def test___session_opened___connect_to_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.connect_to_devices("Dev1", 10.0)
 
@@ -345,7 +349,7 @@ def test___session_opened___connect_to_devices___interpreter_called_with_args(
 def test___session_opened___disconnect_from_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.disconnect_from_devices("Dev1")
 
@@ -356,7 +360,7 @@ def test___session_opened___connect_to_chassis_by_address___returns_chassis_name
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.connect_to_chassis_by_address.return_value = "Chassis1"
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.connect_to_chassis_by_address("192.168.1.1", "admin", "pass", 10.0)
 
@@ -369,7 +373,7 @@ def test___session_opened___connect_to_chassis_by_address___returns_chassis_name
 def test___session_opened___reserve_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.reserve_devices("Dev1", reservation_group="MyGroup", reservation_timeout=30.0)
 
@@ -381,7 +385,7 @@ def test___session_opened___reserve_devices___interpreter_called_with_args(
 def test___session_opened___unreserve_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.unreserve_devices("Dev1")
 
@@ -391,7 +395,7 @@ def test___session_opened___unreserve_devices___interpreter_called_with_args(
 def test___session_opened___reset_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.reset_devices("Dev1")
 
@@ -401,7 +405,7 @@ def test___session_opened___reset_devices___interpreter_called_with_args(
 def test___session_opened___rename_device___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.rename_device("Dev1", "Dev2")
 
@@ -412,7 +416,7 @@ def test___session_opened___add_network_chassis___returns_chassis_name(
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.add_network_chassis.return_value = "Chassis1"
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.add_network_chassis("192.168.1.1", "admin", "pass", 10.0)
 
@@ -425,7 +429,7 @@ def test___session_opened___add_network_chassis___returns_chassis_name(
 def test___session_opened___remove_chassis___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.remove_chassis("Chassis1")
 
@@ -435,7 +439,7 @@ def test___session_opened___remove_chassis___interpreter_called_with_args(
 def test___session_opened___update_system_configuration_file___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.update_system_configuration_file("Chassis1", 5.0)
 
@@ -467,7 +471,7 @@ def test___session_opened___get_device_property___returns_value(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)("Dev1", prop)
 
@@ -497,7 +501,7 @@ def test___session_opened___get_device_property___returns_value(
 def test___session_opened___set_device_property___interpreter_called_with_args(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     getattr(session, method)("Dev1", prop, value)
 
@@ -602,7 +606,7 @@ def test___session_opened___get_physical_channel_property___returns_value(
     value: object,
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)(resource, prop)
 
@@ -688,7 +692,7 @@ def test___session_opened___get_physical_channel_property___returns_value(
 def test___session_opened___set_physical_channel_property___interpreter_called_with_args(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     getattr(session, method)("Dev1/phys0", prop, value)
 
@@ -698,7 +702,7 @@ def test___session_opened___set_physical_channel_property___interpreter_called_w
 def test___session_opened___commit_properties_for_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_properties_for_devices("Dev1")
 
@@ -708,7 +712,7 @@ def test___session_opened___commit_properties_for_devices___interpreter_called_w
 def test___session_opened___commit_properties_for_physical_channels___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_properties_for_physical_channels("Dev1/phys0")
 
@@ -720,7 +724,7 @@ def test___session_opened___commit_properties_for_physical_channels___interprete
 def test___session_opened___commit_properties_for_session___interpreter_called(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_properties_for_session()
 
@@ -730,7 +734,7 @@ def test___session_opened___commit_properties_for_session___interpreter_called(
 def test___session_opened___commit_properties_generic___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_properties_generic("$DefaultDevices")
 
@@ -752,7 +756,7 @@ def test___session_opened___get_nvmem_area_property___returns_value(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)("Area1", prop)
 
@@ -772,7 +776,7 @@ def test___session_opened___get_session_property___returns_value(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)(prop)
 
@@ -791,7 +795,7 @@ def test___session_opened___get_session_property___returns_value(
 def test___session_opened___set_session_property___interpreter_called_with_args(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     getattr(session, method)(prop, value)
 
@@ -810,7 +814,7 @@ def test___session_opened___get_system_property___returns_value(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)(prop)
 
@@ -821,7 +825,7 @@ def test___session_opened___get_system_property___returns_value(
 def test___session_opened___set_system_property_double___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_system_property_double("System.Timeout", 5.0)
 
@@ -853,7 +857,7 @@ def test___session_opened___get_generic_property___returns_value(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)("Dev1", prop)
 
@@ -883,7 +887,7 @@ def test___session_opened___get_generic_property___returns_value(
 def test___session_opened___set_generic_property___interpreter_called_with_args(
     interpreter: Mock, session: Session, method: str, prop: str, value: object
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     getattr(session, method)("Dev1", prop, value)
 
@@ -893,7 +897,7 @@ def test___session_opened___set_generic_property___interpreter_called_with_args(
 def test___session_opened___execute_device_command___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.execute_device_command("Dev1", "Reset", 10.0)
 
@@ -905,7 +909,7 @@ def test___session_opened___execute_device_command___interpreter_called_with_arg
 def test___session_opened___execute_physical_channel_command___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.execute_physical_channel_command("Dev1/phys0", "Calibrate", 5.0)
 
@@ -917,7 +921,7 @@ def test___session_opened___execute_physical_channel_command___interpreter_calle
 def test___session_opened___execute_generic_command___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.execute_generic_command("$DefaultDevices", "Reset", 10.0)
 
@@ -939,7 +943,7 @@ def test___session_opened___read_register___returns_value(
     interpreter: Mock, session: Session, method: str, address: int, value: int
 ) -> None:
     getattr(interpreter, method).return_value = value
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = getattr(session, method)("Dev1", address)
 
@@ -959,7 +963,7 @@ def test___session_opened___read_register___returns_value(
 def test___session_opened___write_register___interpreter_called_with_args(
     interpreter: Mock, session: Session, method: str, address: int, value: int
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     getattr(session, method)("Dev1", address, value)
 
@@ -970,7 +974,7 @@ def test___session_opened___get_nvmem_bytes___returns_value(
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.get_nvmem_bytes.return_value = b"\x01\x02\x03"
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.get_nvmem_bytes("Area1", 0, 3)
 
@@ -981,7 +985,7 @@ def test___session_opened___get_nvmem_bytes___returns_value(
 def test___session_opened___set_nvmem_bytes___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_nvmem_bytes("Area1", 0, b"\x01\x02\x03", "SN001", "pass")
 
@@ -993,7 +997,7 @@ def test___session_opened___set_nvmem_bytes___interpreter_called_with_args(
 def test___session_opened___commit_nvmem_areas___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_nvmem_areas("Area1")
 
@@ -1003,7 +1007,7 @@ def test___session_opened___commit_nvmem_areas___interpreter_called_with_args(
 def test___session_opened___commit_nvmem_for_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_nvmem_for_devices("Dev1")
 
@@ -1013,7 +1017,7 @@ def test___session_opened___commit_nvmem_for_devices___interpreter_called_with_a
 def test___session_opened___commit_nvmem_for_session___interpreter_called(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_nvmem_for_session()
 
@@ -1023,7 +1027,7 @@ def test___session_opened___commit_nvmem_for_session___interpreter_called(
 def test___session_opened___commit_nvmem_generic___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_nvmem_generic("$DefaultDevices")
 
@@ -1034,7 +1038,7 @@ def test___session_opened___get_linear_scaling_parameters___returns_value(
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.get_linear_scaling_parameters.return_value = (2.0, 0.5)
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.get_linear_scaling_parameters("Dev1/phys0")
 
@@ -1046,7 +1050,7 @@ def test___session_opened___get_polynomial_scaling_parameters___returns_value(
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.get_polynomial_scaling_parameters.return_value = ([1.0, 2.0], [0.5, 0.25])
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.get_polynomial_scaling_parameters("Dev1/phys0")
 
@@ -1060,7 +1064,7 @@ def test___session_opened___get_table_scaling_parameters___returns_value(
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.get_table_scaling_parameters.return_value = ([0.0, 1.0], [0.0, 10.0], 0)
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.get_table_scaling_parameters("Dev1/phys0")
 
@@ -1075,7 +1079,7 @@ def test___session_opened___get_user_defined_scaling_parameters___returns_value(
         ["gain", "offset"],
         [2.0, 0.5],
     )
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.get_user_defined_scaling_parameters("Dev1/phys0")
 
@@ -1089,7 +1093,7 @@ def test___session_opened___get_user_defined_scaling_equation___returns_value(
     interpreter: Mock, session: Session
 ) -> None:
     interpreter.get_user_defined_scaling_equation.return_value = "gain * x + offset"
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     result = session.get_user_defined_scaling_equation("Dev1/phys0")
 
@@ -1102,7 +1106,7 @@ def test___session_opened___get_user_defined_scaling_equation___returns_value(
 def test___session_opened___set_linear_scaling_parameters___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_linear_scaling_parameters("Dev1/phys0", 2.0, 0.5, "SN001", "pass")
 
@@ -1114,7 +1118,7 @@ def test___session_opened___set_linear_scaling_parameters___interpreter_called_w
 def test___session_opened___set_polynomial_scaling_parameters___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_polynomial_scaling_parameters(
         "Dev1/phys0", [1.0, 2.0], [0.5, 0.25], "SN001", "pass"
@@ -1128,7 +1132,7 @@ def test___session_opened___set_polynomial_scaling_parameters___interpreter_call
 def test___session_opened___set_table_scaling_parameters___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_table_scaling_parameters(
         "Dev1/phys0",
@@ -1153,7 +1157,7 @@ def test___session_opened___set_table_scaling_parameters___interpreter_called_wi
 def test___session_opened___set_user_defined_scaling_parameters___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_user_defined_scaling_parameters(
         "Dev1/phys0", ["gain", "offset"], [2.0, 0.5], "SN001", "pass"
@@ -1167,7 +1171,7 @@ def test___session_opened___set_user_defined_scaling_parameters___interpreter_ca
 def test___session_opened___set_user_defined_scaling_equation___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.set_user_defined_scaling_equation("Dev1/phys0", "gain * x + offset", "SN001", "pass")
 
@@ -1179,7 +1183,7 @@ def test___session_opened___set_user_defined_scaling_equation___interpreter_call
 def test___session_opened___commit_scaling_for_devices___interpreter_called_with_args(
     interpreter: Mock, session: Session
 ) -> None:
-    session_handle = session._session_handle
+    session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
 
     session.commit_scaling_for_devices("Dev1")
 

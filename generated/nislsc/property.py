@@ -32,7 +32,7 @@ class Property:
         """
         self._property_handle = property_handle
         self._session = session
-        self._interpreter = session._interpreter
+        self._interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
 
     def __enter__(self) -> Self:
         """Enter the runtime context related to this object.
@@ -77,8 +77,8 @@ class Property:
         Returns:
             New instance of PropertyReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         property_handle = interpreter.open_device_property(session_handle, device_name, property_name)
         return cls(session, property_handle)
 
@@ -98,8 +98,8 @@ class Property:
         Returns:
             New instance of PropertyReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         property_handle = interpreter.open_physical_channel_property(session_handle, physical_channel_names, property_name)
         return cls(session, property_handle)
 
@@ -117,8 +117,8 @@ class Property:
         Returns:
             New instance of PropertyReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         property_handle = interpreter.open_driver_defined_property(session_handle, property_name)
         return cls(session, property_handle)
 
@@ -138,8 +138,8 @@ class Property:
         Returns:
             New instance of PropertyReference object.
         """
-        session_handle = session._session_handle
-        interpreter = session._interpreter
+        session_handle = session._session_handle  # pyright: ignore[reportPrivateUsage]
+        interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
         property_handle = interpreter.open_generic_property(session_handle, resource, property_name)
         return cls(session, property_handle)
 

@@ -36,7 +36,7 @@ class Command:
         """
         self._command_handle = command_handle
         self._session = session
-        self._interpreter = session._interpreter
+        self._interpreter = session._interpreter  # pyright: ignore[reportPrivateUsage]
 
     def __enter__(self) -> Self:
         """Enter the runtime context.

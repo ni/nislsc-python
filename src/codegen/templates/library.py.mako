@@ -16,7 +16,7 @@ from types import TracebackType
 from typing_extensions import Self
 
 from nislsc.constants import Language
-from nislsc.utils import _select_interpreter, get_library_version
+from nislsc.utils import _select_interpreter, get_library_version  # pyright: ignore[reportPrivateUsage]
 
 
 class Library:
@@ -34,8 +34,8 @@ class Library:
             language: The language to use for error messages and outputs.
         """
         self._interpreter = _select_interpreter()
-        self._interpreter._library_handle = self.initialize_library(get_library_version())
-        self._interpreter._language = language
+        self._interpreter._library_handle = self.initialize_library(get_library_version())  # pyright: ignore[reportPrivateUsage]
+        self._interpreter._language = language  # pyright: ignore[reportPrivateUsage]
 
     def __enter__(self) -> Self:
         """Enter the runtime context related to this object.
@@ -65,7 +65,7 @@ class Library:
         Returns:
             An enum representing the current language.
         """
-        return self._interpreter._language
+        return self._interpreter._language  # pyright: ignore[reportPrivateUsage]
 
     @language.setter
     def language(self, language: Language) -> None:
@@ -74,13 +74,13 @@ class Library:
         Args:
             language: The language to set.
         """
-        self._interpreter._language = language
+        self._interpreter._language = language  # pyright: ignore[reportPrivateUsage]
 
     def close(self) -> None:
         """Close the Library instance."""
-        if self._interpreter._library_handle != 0:
-            self._interpreter.finalize_library(self._interpreter._library_handle)
-            self._interpreter._library_handle = 0
+        if self._interpreter._library_handle != 0:  # pyright: ignore[reportPrivateUsage]
+            self._interpreter.finalize_library(self._interpreter._library_handle)  # pyright: ignore[reportPrivateUsage]
+            self._interpreter._library_handle = 0  # pyright: ignore[reportPrivateUsage]
 
 % for function in functions:
 % if 'capi' in function['targets']:
@@ -90,10 +90,14 @@ class Library:
         ${docstrings}
 % endfor
 % if is_defining_language(function):
-        language = self._interpreter._language if language == Language.UNDEFINED else language
+        language = self._interpreter._language if language == Language.UNDEFINED else language  # pyright: ignore[reportPrivateUsage]
 % endif
 % for function_call in generate_function_call_in_class(function, 'Library'):
+% if "self._interpreter._library_handle" in function_call:
+        ${function_call}  # pyright: ignore[reportPrivateUsage]
+% else:
         ${function_call}
+% endif
 % endfor
 % for result in generate_return_in_class(function):
         ${result}
